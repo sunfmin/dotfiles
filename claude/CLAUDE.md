@@ -61,7 +61,7 @@ factorium 自己发：repo 的 `factorium.toml` 里有 `[cut]` 的，checkout �
   - 加 / 改：非密值 `optokens put <project> --set "NAME=value"`；命令生成的密值 `--field-from-stdin "NAME"`；我知道的密值 `optokens put <project> --fields "NAME"`：它在 stderr 打一个一次性链接（tailnet 上，10 分钟），把链接给我，值不经过你
   - 列名字：`optokens list`（JSON，从不含值）
   - 新建任何凭据（token、密钥、部署 key）前，先在这里查有没有现成的。
-- **找我**：要我拍板或动手的事，factorium 的 worker 用 `factorium worker escalate` 交给 watch，watch 只把花钱的事写进 `factorium watch report --human`，我在 `factorium doctor` 里看；交互会话里写在报告最前面。不另外推送。
+- **找我**：要我拍板或动手的事，factorium 的 worker 用 `factorium worker escalate` 交给 watch，watch 只把花钱的事写进 `factorium watch report --human`，我在 `factorium doctor` 里看；交互会话里写在报告最前面。factorium 把等我的票和 watch 报告里要我看的部分发到我的飞书（`settings feishu_owner`），我在飞书卡片上回；推送只走 factorium 这一个出口，不另起发送方。
 - **skills**：`npx skills` 装在 `~/.agents/skills/<name>/`（链到 `~/.claude/skills/`），**那里不改**，`npx skills update` 会覆盖。
   - 来源看 `~/.agents/.skill-lock.json` 每个 skill 的 `source` + `skillPath`。
   - `source` 在 `sunfmin/` 下是我的，仓库在 `~/Developments/<repo>`：改 `skillPath` 那个文件 -> commit + push -> `npx skills update`。
