@@ -179,7 +179,11 @@ if [ -n "$seven_day_pct" ]; then
             days=$(( secs_left / 86400 )); hours=$(( secs_left % 86400 / 3600 ))
             left=""
             [ "$days" -gt 0 ] && left="${days}d"
-            [ "$hours" -gt 0 ] || [ -z "$left" ] && left+="${hours}h"
+            if [ "$days" -eq 0 ] && [ "$hours" -eq 0 ]; then
+                left="$(( secs_left / 60 ))m"
+            elif [ "$hours" -gt 0 ]; then
+                left+="${hours}h"
+            fi
             seven_day+="${dim}→${reset}${left}"
         fi
     fi
