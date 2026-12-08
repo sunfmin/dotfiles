@@ -44,7 +44,7 @@
 
 ## 给 factorium 开票
 
-照 rolesmith 角色 factorium-hand 的 skill file-issues（control 和每个 worker 的角色目录里都装着，也可直接读 `~/Developments/control/.claude/skills/rolesmith-factorium-hand-file-issues/SKILL.md`）。票开在 factorium 的本地 tracker，不开 GitHub issue；内容拿不准的，consult 后再发。
+照 rolesmith 角色 factorium-hand 里「Filing an issue」那条指的地方（control 和每个 worker 的角色目录里都装着，也可直接读 `~/Developments/control/.claude/skills/rolesmith-factorium-hand/SKILL.md`）。票开在 factorium 的本地 tracker，不开 GitHub issue；内容拿不准的，consult 后再发。
 
 ## Homebrew 项目的发版
 
