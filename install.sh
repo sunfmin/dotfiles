@@ -22,6 +22,7 @@
 # Usage:
 #   ./install.sh                       # from a local clone (anywhere)
 #   ./install.sh --codex               # only sync the Codex status line
+#   ./install.sh --agy                 # only sync the Antigravity CLI status line
 #   ./install.sh --check               # report drift of what we own; change nothing
 #   curl -fsSL https://raw.githubusercontent.com/sunfmin/dotfiles/main/install.sh | bash
 #                                      # self-bootstraps by cloning to ~/dotfiles
@@ -57,6 +58,10 @@ codex_statusline() {
     uv run --no-python-downloads "$REPO_DIR/codex/install.py" "$1"
 }
 
+if [[ "${1:-}" == "--agy" ]]; then
+    exec "$REPO_DIR/agy/settings-merge.sh" apply
+fi
+
 if [[ "${1:-}" == "--codex" ]]; then
     codex_statusline apply
     exit 0
@@ -65,6 +70,7 @@ fi
 if [[ "${1:-}" == "--check" ]]; then
     rc=0
     codex_statusline check || rc=1
+    "$REPO_DIR/agy/settings-merge.sh" check || rc=1
     "$REPO_DIR/claude/settings-merge.sh" check || rc=1
     "$REPO_DIR/claude/skills-sync.sh" check || rc=1
     exit $rc
@@ -95,6 +101,9 @@ chmod +x "$REPO_DIR"/claude/*.sh
 
 log "Configuring the Codex status line"
 codex_statusline apply
+
+log "Configuring the Antigravity CLI status line"
+"$REPO_DIR/agy/settings-merge.sh" apply
 
 log "Merging claude/settings.mine.json into ~/.claude/settings.json"
 "$REPO_DIR/claude/settings-merge.sh" apply
