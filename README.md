@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal macOS setup — Claude Code, Codex CLI, iTerm2, cmux, Ghostty — configs synced
+Personal macOS setup — Claude Code, Codex CLI, Antigravity CLI, iTerm2, cmux, Ghostty — configs synced
 across machines. The installer wires up configs only; it does **not** install
 software.
 
@@ -40,6 +40,7 @@ npm i -g @anthropic-ai/claude-code   # Claude Code CLI
 | `claude/CLAUDE.md` | `~/.codex/AGENTS.md` (Codex reads the same principles) | symlink |
 | `claude/statusline.sh` | `~/.claude/statusline.sh` | symlink |
 | `codex/statusline.py` | Codex CLI footer | `codex/install.py` merges the provider and fallback into `~/.codex/config.toml` |
+| `agy/statusline.sh` | Antigravity CLI footer | `agy/settings-merge.sh` merges `statusLine` into `~/.gemini/antigravity-cli/settings.json` |
 | `ghostty/config` | `~/.config/ghostty/config` | symlink |
 | `iterm/Default.json` | Default profile inside `~/Library/Preferences/com.googlecode.iterm2.plist` | plist merge by Guid |
 | `iterm/app-prefs.json` | top-level keys in the same plist | plist merge |
@@ -84,6 +85,22 @@ available quota windows appear. The built-in fallback uses remaining limits.
 The provider reads the scripts from this checkout, so future display changes
 take effect after a pull and restart. Re-run the command if the checkout
 moves or the provider registration changes. The merge respects `CODEX_HOME`.
+
+### Antigravity CLI status line
+
+Run once per machine with Git and jq available, then restart `agy`.
+The full installer also includes this step.
+
+```bash
+cd ~/dotfiles && git pull --ff-only && ./install.sh --agy
+```
+
+The first line shows the active model, context and branch. Each quota group
+gets its own line with weekly and five-hour usage and reset countdowns.
+Claude and GPT share a pool. Percentages mean used, counts marked `left`
+mean remaining. Only the current session's reported limits are displayed.
+The command runs from this checkout, so display updates follow `git pull`.
+Re-run the installer if the checkout moves.
 
 ### Check all settings
 

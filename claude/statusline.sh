@@ -8,28 +8,11 @@ if [ -z "$input" ]; then
     exit 0
 fi
 
-# ── Colors ──────────────────────────────────────────────
-blue='\033[38;2;0;153;255m'
-orange='\033[38;2;255;176;85m'
-green='\033[38;2;0;175;80m'
-cyan='\033[38;2;86;182;194m'
-red='\033[38;2;255;85;85m'
-yellow='\033[38;2;230;200;0m'
-white='\033[38;2;220;220;220m'
-dim='\033[2m'
-reset='\033[0m'
-
-sep=" ${dim}│${reset} "
-
-# ── Helpers ─────────────────────────────────────────────
-color_for_pct() {
-    local pct=$1
-    if [ "$pct" -ge 90 ]; then printf "$red"
-    elif [ "$pct" -ge 70 ]; then printf "$yellow"
-    elif [ "$pct" -ge 50 ]; then printf "$orange"
-    else printf "$green"
-    fi
-}
+# The installer links ~/.claude/statusline.sh to this script.
+script=${BASH_SOURCE[0]}
+if [ -L "$script" ]; then script=$(readlink "$script"); fi
+# shellcheck source=statusline/common.sh
+source "$(dirname "$script")/../statusline/common.sh" || exit 1
 
 format_epoch_time() {
     local epoch=$1
@@ -105,26 +88,10 @@ else
     pct_used=0
 fi
 
-# ── Line: Model │ Context % │ Directory (branch) │ 5h │ 7d ──
-pct_color=$(color_for_pct "$pct_used")
 cwd=$(echo "$input" | jq -r '.cwd // ""')
 [ -z "$cwd" ] || [ "$cwd" = "null" ] && cwd=$(pwd)
 
-git_branch=""
-git_dirty=""
-if git -C "$cwd" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    git_branch=$(git -C "$cwd" symbolic-ref --short HEAD 2>/dev/null)
-    if [ -n "$(git -C "$cwd" --no-optional-locks status --porcelain 2>/dev/null)" ]; then
-        git_dirty="*"
-    fi
-fi
-
-line1="${blue}${model_name}${reset}"
-line1+="${sep}"
-line1+="◐ ${pct_color}${pct_used}%${reset}"
-if [ -n "$git_branch" ]; then
-    line1+="${sep}${green}${git_branch}${red}${git_dirty}${reset}"
-fi
+line1=$(model_context_branch "$model_name" "$pct_used" "$cwd")
 
 # ── Rate limits from stdin (primary) ───────────────────
 has_stdin_rates=false
