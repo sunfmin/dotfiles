@@ -18,3 +18,4 @@ brew "python"        # latest stable CPython 3.x
 brew "go"            # latest stable Go
 brew "git"
 brew "jq"
+brew "uv"            # Codex footer and config merge

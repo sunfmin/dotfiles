@@ -21,6 +21,7 @@
 #
 # Usage:
 #   ./install.sh                       # from a local clone (anywhere)
+#   ./install.sh --codex               # only sync the Codex status line
 #   ./install.sh --check               # report drift of what we own; change nothing
 #   curl -fsSL https://raw.githubusercontent.com/sunfmin/dotfiles/main/install.sh | bash
 #                                      # self-bootstraps by cloning to ~/dotfiles
@@ -52,8 +53,18 @@ fi
 
 TS="$(date +%Y%m%d-%H%M%S)"
 
+codex_statusline() {
+    uv run --no-python-downloads "$REPO_DIR/codex/install.py" "$1"
+}
+
+if [[ "${1:-}" == "--codex" ]]; then
+    codex_statusline apply
+    exit 0
+fi
+
 if [[ "${1:-}" == "--check" ]]; then
     rc=0
+    codex_statusline check || rc=1
     "$REPO_DIR/claude/settings-merge.sh" check || rc=1
     "$REPO_DIR/claude/skills-sync.sh" check || rc=1
     exit $rc
@@ -81,6 +92,9 @@ link "$REPO_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 # Codex reads its global instructions from ~/.codex/AGENTS.md: the same principles.
 link "$REPO_DIR/claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
 chmod +x "$REPO_DIR"/claude/*.sh
+
+log "Configuring the Codex status line"
+codex_statusline apply
 
 log "Merging claude/settings.mine.json into ~/.claude/settings.json"
 "$REPO_DIR/claude/settings-merge.sh" apply
@@ -180,7 +194,7 @@ edit them in either place and the change is the same. Commit + push when ready.
 
 ~/.claude/settings.json is a plain file other tools write too; only the keys in
 claude/settings.mine.json are ours. Global skills follow skills.txt.
-Run ./install.sh --check to see where the machine has drifted from either.
+Run ./install.sh --check to see where the machine has drifted from the repo.
 
 The Default profile in iTerm has been merged into the plist (not a symlink);
 relaunch iTerm to pick up the new values.

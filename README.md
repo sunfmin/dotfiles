@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal macOS setup — Claude Code, iTerm2, cmux, Ghostty — configs synced
+Personal macOS setup — Claude Code, Codex CLI, iTerm2, cmux, Ghostty — configs synced
 across machines. The installer wires up configs only; it does **not** install
 software.
 
@@ -39,6 +39,7 @@ npm i -g @anthropic-ai/claude-code   # Claude Code CLI
 | `claude/CLAUDE.md`, `claude/*.sh` hooks | `~/.claude/` | symlink |
 | `claude/CLAUDE.md` | `~/.codex/AGENTS.md` (Codex reads the same principles) | symlink |
 | `claude/statusline.sh` | `~/.claude/statusline.sh` | symlink |
+| `codex/statusline.py` | Codex CLI footer | `codex/install.py` merges the provider and fallback into `~/.codex/config.toml` |
 | `ghostty/config` | `~/.config/ghostty/config` | symlink |
 | `iterm/Default.json` | Default profile inside `~/Library/Preferences/com.googlecode.iterm2.plist` | plist merge by Guid |
 | `iterm/app-prefs.json` | top-level keys in the same plist | plist merge |
@@ -66,6 +67,25 @@ cd ~/dotfiles && ./install.sh
 > Already-open iTerm windows keep their old settings until relaunch.
 
 ## Updating
+
+### Codex status line
+
+Run this once per machine with Git, jq, uv and Python 3.12+ available
+(`Brewfile`). The full installer also includes this step.
+
+```bash
+cd ~/dotfiles && git pull --ff-only && ./install.sh --codex
+```
+
+Restart Codex CLI. Tested with 0.177.3. This enables the experimental
+custom status line and registers a local stdio MCP server. It passes Codex's
+own usage to `claude/statusline.sh`. Percentages show usage, and only
+available quota windows appear. The built-in fallback uses remaining limits.
+The provider reads the scripts from this checkout, so future display changes
+take effect after a pull and restart. Re-run the command if the checkout
+moves or the provider registration changes. The merge respects `CODEX_HOME`.
+
+### Check all settings
 
 See where this machine has drifted from what the repo owns (changes nothing):
 
