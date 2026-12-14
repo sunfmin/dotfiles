@@ -1,7 +1,0 @@
-{
-  "mattpocock/skills": ["tdd", "grill-me"],
-  "sunfmin/mypython": ["mypython"],
-  "sunfmin/mytokens": ["mytokens"],
-  "sunfmin/product-team": ["complexity-review", "single-source-of-truth", "product-spec"],
-  "sunfmin/mac-host": ["mac-host"]
-}
