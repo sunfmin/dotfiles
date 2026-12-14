@@ -34,6 +34,7 @@ if [ -n "$src" ]; then
   case "$repo" in sunfmin/*) where="$where Edit ~/Developments/${repo#*/}/$file, commit + push, then \`npx skills update\`." ;;
     *) where="$where It is third-party: do not change it; say in your record what should change." ;; esac
 else
+  # shellcheck disable=SC2088 # a path shown to the agent, not expanded
   where="~/.agents/.skill-lock.json does not name it; find where it came from before changing it."
 fi
 
