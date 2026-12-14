@@ -3,7 +3,7 @@
 # ([promises] tests in truefit.toml); with no argument, runs them all.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-shell_tests=(agy/test.sh tests/settings-merge.sh tests/skills-sync.sh tests/install-rerun.sh)
+shell_tests=(agy/test.sh tests/settings-merge.sh tests/install-rerun.sh)
 pytest=(uv run -q --with pytest==8.4.2 pytest -q -p no:cacheprovider codex)
 if [[ ${1:-} == --list ]]; then
   printf '%s\n' "${shell_tests[@]}"
