@@ -1,0 +1,4 @@
+# How factorium gates dotfiles (`factorium help factorium-toml`). No [cut]:
+# nothing here is published; a machine takes it with `./install.sh`.
+[gate]
+fast = "./gate.sh"
