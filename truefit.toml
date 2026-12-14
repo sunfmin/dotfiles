@@ -7,23 +7,23 @@ tests = "tests/run.sh --list"
 [[promise]]
 name = "settings-merge"
 says = "our keys win, everything else stays, a key of ours set to `null` is removed (how a retired key leaves every machine), and re-running adds nothing"
-source = "README.md:14"
+source = "README.md:12"
 check = ["test tests/settings-merge.sh"]
 
 [[promise]]
 name = "rerun-safe"
 says = "`ln -sfn` overwrites old symlinks, and the iTerm plist merge only touches the keys we manage."
-source = "README.md:63"
+source = "README.md:50"
 check = ["test tests/install-rerun.sh"]
 
 [[promise]]
 name = "codex-quota-windows"
 says = "Percentages show usage, and only available quota windows appear."
-source = "README.md:80"
+source = "README.md:58"
 check = ["test test_quota_and_branch"]
 
 [[promise]]
 name = "agy-reported-limits"
 says = "Only the current session's reported limits are displayed."
-source = "README.md:99"
+source = "README.md:59"
 check = ["test agy/test.sh"]
