@@ -2,3 +2,10 @@
 # nothing here is published; a machine takes it with `./install.sh`.
 [gate]
 fast = "./gate.sh"
+# docfit's baseline (`docfit init --help`, "In a repo factorium runs").
+regenerated = [".docfit/baseline.json"]
+
+# The tasks line of `docfit next --help`, without slimfit's part: dotfiles
+# has no slimfit.toml, so `slimfit next --all` would exit 2 and end the line.
+[idle]
+tasks = "truefit --version && docfit --version && truefit next --all && docfit next --all"
