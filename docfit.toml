@@ -1,0 +1,3 @@
+# This repo's documents, each under its kind (`docfit check --help`).
+[documents]
+"README.md" = "readme"
