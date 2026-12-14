@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Stand-in for `npx -y skills add` as claude/skills-sync.sh calls it, offline.
+# The skills each source ships are read from $NPX_SKILLS_SOURCES (JSON,
+# {"<source>": ["<skill>", ...]}), by default skills-sources.json beside this.
+#
+#   npx -y skills add <src> -l             lists the source's skills, one
+#                                          `│    <skill>` line each, as the real one does
+#   npx -y skills add <src> -g -y -a ... -s <skill>...|'*'
+#                                          records each in ~/.agents/.skill-lock.json
+#
+# An unknown source or skill fails (exit 1), as does any call with
+# NPX_STANDIN_FAULT=install-fails.
+set -euo pipefail
+sources="${NPX_SKILLS_SOURCES:-$(dirname "$0")/skills-sources.json}"
+[[ ${1:-} == -y ]] && shift
+[[ ${1:-} == skills && ${2:-} == add && -n ${3:-} ]] || { echo "npx stand-in: unsupported: $*" >&2; exit 2; }
+src=$3; shift 3
+[[ ${NPX_STANDIN_FAULT:-} == install-fails ]] && { echo "npx stand-in: failed: $src" >&2; exit 1; }
+ships=$(jq -r --arg s "$src" '.[$s] // empty | .[]' "$sources")
+[[ -n $ships ]] || { echo "npx stand-in: no source $src" >&2; exit 1; }
+
+list=false; names=()
+while (($#)); do
+  case $1 in
+    -l) list=true ;;
+    -s) shift; while (($#)) && [[ $1 != -* ]]; do names+=("$1"); shift; done; continue ;;
+    -a) shift; while (($#)) && [[ $1 != -* ]]; do shift; done; continue ;;
+    -g|-y) ;;
+    *) echo "npx stand-in: unsupported argument $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+if $list; then
+  printf '◇  Available skills\n'
+  printf '│    %s\n' $ships
+  exit 0
+fi
+((${#names[@]})) || { echo "npx stand-in: no -s" >&2; exit 2; }
+if [[ ${names[*]} == '*' ]]; then read -r -d '' -a names <<<"$ships" || true; fi
+for n in "${names[@]}"; do
+  grep -qx -- "$n" <<<"$ships" || { echo "npx stand-in: $src ships no $n" >&2; exit 1; }
+done
+lock="$HOME/.agents/.skill-lock.json"
+mkdir -p "$(dirname "$lock")"
+[[ -f $lock ]] || echo '{"version":3,"skills":{}}' > "$lock"
+tmp=$(mktemp)
+jq --arg s "$src" '.skills += ($ARGS.positional | map({key: ., value: {source: $s, sourceType: "github"}}) | from_entries)' \
+  --args "${names[@]}" < "$lock" > "$tmp"
+mv "$tmp" "$lock"

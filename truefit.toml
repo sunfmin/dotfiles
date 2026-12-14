@@ -1,0 +1,62 @@
+# What truefit holds this repo to (`truefit --help`). The gate runs `truefit check`.
+
+[promises]
+sources = ["README.md"]
+tests = "tests/run.sh --list"
+
+[[promise]]
+name = "settings-merge"
+says = "our keys win, everything else stays, a key of ours set to `null` is removed (how a retired key leaves every machine), and re-running adds nothing"
+source = "README.md:14"
+check = ["test tests/settings-merge.sh"]
+
+[[promise]]
+name = "skills-follow-list"
+says = "Global skills follow `skills.txt` (`<source> *` means every skill the source ships)."
+source = "README.md:19"
+check = ["test tests/skills-sync.sh"]
+
+[[promise]]
+name = "rerun-safe"
+says = "`ln -sfn` overwrites old symlinks, and the iTerm plist merge only touches the keys we manage."
+source = "README.md:65"
+check = ["test tests/install-rerun.sh"]
+
+[[promise]]
+name = "codex-quota-windows"
+says = "Percentages show usage, and only available quota windows appear."
+source = "README.md:82"
+check = ["test test_quota_and_branch"]
+
+[[promise]]
+name = "agy-reported-limits"
+says = "Only the current session's reported limits are displayed."
+source = "README.md:101"
+check = ["test agy/test.sh"]
+
+# claude/skills-sync.sh drives `npx skills add`; tests/standins/npx answers
+# for it offline. tests/npx-answer keeps of each answer only what
+# skills-sync.sh reads: success or failure, the skills a listing names, and
+# what the lock file records after an install.
+[[standin]]
+name = "npx"
+run = ["tests/npx-answer", "tests/standins/npx"]
+real = ["tests/npx-answer", "npx"]
+needs = "npx (node) on PATH and the network (npm, GitHub)"
+version = ["npx", "--version"]
+faults = ["install-fails"]
+fault_env = "NPX_STANDIN_FAULT"
+inputs = ["tests/standins/skills-sources.json", "claude/skills-sync.sh"]
+
+[[standin.case]]
+name = "list"
+args = ["-y", "skills", "add", "sunfmin/mypython", "-l"]
+
+[[standin.case]]
+name = "install"
+args = ["-y", "skills", "add", "sunfmin/mypython", "-g", "-y", "-a", "claude-code", "codex", "-s", "mypython"]
+
+[[standin.case]]
+name = "install-unknown-source"
+fault = "install-fails"
+args = ["-y", "skills", "add", "sunfmin/no-such-skills-source-truefit", "-g", "-y", "-a", "claude-code", "codex", "-s", "x"]

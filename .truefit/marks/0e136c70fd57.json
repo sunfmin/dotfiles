@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "The installer wires up configs only; it does **not** install software.",
+  "source": "README.md:4",
+  "why": "Scope of the installer (it wires configs), stated for the reader; the exception (skills) is its own promise, skills-follow-list"
+}
