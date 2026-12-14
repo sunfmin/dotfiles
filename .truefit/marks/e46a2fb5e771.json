@@ -1,0 +1,6 @@
+{
+  "mark": "not",
+  "sentence": "iTerm is the only thing that needs re-exporting, since its config isn't a symlinkable file:",
+  "source": "README.md:125",
+  "why": "A how-to for the reader (re-export iTerm by hand), not a behaviour of the code"
+}
