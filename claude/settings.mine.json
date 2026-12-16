@@ -17,7 +17,7 @@
       "mcp__codegraph__codegraph_files",
       "mcp__codegraph__codegraph_status"
     ],
-    "defaultMode": "dontAsk"
+    "defaultMode": "auto"
   },
   "hooks": {
     "PreToolUse": [
@@ -62,7 +62,7 @@
   "autoUpdatesChannel": "latest",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
-  "verbose": true,
+  "verbose": false,
   "preferredNotifChannel": "auto",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
